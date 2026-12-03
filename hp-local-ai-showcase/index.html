@@ -43,6 +43,9 @@
     .button.primary { border-width:2px; }
     .footnote { margin:17px 0 0; font-size:11px; line-height:1.6; color:var(--muted); }
     .hero-visual { position:relative; display:flex; flex-direction:column; gap:32px; align-items:stretch; }
+    .hero-motion { position:relative; }
+    #hero-motion-toggle { position:absolute; right:8px; bottom:8px; min-height:32px; padding:5px 9px; border:1px solid #fff; border-radius:3px; background:#111e; color:#fff; font:12px/1.4 system-ui,sans-serif; cursor:pointer; }
+    #hero-motion-toggle:focus-visible { outline:3px solid #024ad8; outline-offset:2px; }
     .hero-photo { display:block; width:100%; height:auto; }
 
     .status-panel { position:relative; width:100%; border:1px solid var(--ink); background:var(--white); }
@@ -176,7 +179,10 @@
           <p class="footnote">Explore 21 photos and an interview from HP Rio Rancho.</p>
         </div>
         <div class="hero-visual">
-          <img class="hero-photo" src="assets/hp-local-ai-hero-73ffba5caab0.webp" width="1280" height="720" alt="HP wall logo beside the Own Your AI banner and ZGX Nano AI Station" fetchpriority="high">
+          <div class="hero-motion">
+          <img id="hero-motion-image" class="hero-photo" data-animation="assets/hp-local-ai-hero-motion-09cd123f8a4a.gif" src="assets/hp-local-ai-hero-73ffba5caab0.webp" width="1280" height="720" alt="HP wall logo beside the Own Your AI banner and ZGX Nano AI Station" fetchpriority="high">
+            <button id="hero-motion-toggle" type="button" aria-controls="hero-motion-image" hidden>Pause animation</button>
+          </div>
           <aside class="status-panel" aria-labelledby="panel-title">
             <div class="panel-label"><span>Content index</span><span>HP Rio Rancho</span></div>
             <div class="panel-body">
@@ -229,6 +235,7 @@
     <div class="viewer-bottom"><button id="viewer-prev" type="button" aria-label="Previous photo">← Previous</button><span id="viewer-count" aria-live="polite"></span><button id="viewer-next" type="button" aria-label="Next photo">Next →</button><a id="viewer-open" class="viewer-open" target="_blank" rel="noopener">Open image in new tab</a></div>
     <p id="viewer-status" role="status" aria-live="polite"></p>
   </dialog>
+  <script src="assets/hero-motion-7d226341c2c1.js" defer></script>
   <script src="assets/gallery-5786801fc2c7.js" defer></script>
 </body>
 </html>
