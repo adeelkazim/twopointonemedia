@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="HP Local AI Showcase — a draft home for event videos and interviews. Content coming soon.">
+  <meta name="description" content="HP Local AI Showcase — photos and interviews from HP Rio Rancho. More videos coming soon.">
   <meta name="robots" content="noindex, nofollow">
   <title>HP Local AI Showcase</title>
   <link rel="icon" href="data:,">
@@ -43,10 +43,7 @@
     .button.primary { border-width:2px; }
     .footnote { margin:17px 0 0; font-size:11px; line-height:1.6; color:var(--muted); }
     .hero-visual { position:relative; display:flex; flex-direction:column; gap:32px; align-items:stretch; }
-    /* One 100% stripe scale: 1x width / .75x gap, 20 degrees from vertical.
-       Own white space: no text or nonproduct images cross the stripes. */
-    .stripes { width:240px; height:160px; align-self:flex-end; display:flex; justify-content:center; gap:24px; padding-inline:30px; pointer-events:none; }
-    .stripes i { width:32px; height:160px; flex-shrink:0; background:var(--blue); transform:skewX(-20deg); }
+    .hero-photo { display:block; width:100%; height:auto; }
 
     .status-panel { position:relative; width:100%; border:1px solid var(--ink); background:var(--white); }
     .panel-label { display:flex; justify-content:space-between; gap:10px; border-bottom:1px solid var(--line); padding:14px 22px; font-size:11px; letter-spacing:0; color:var(--muted); }
@@ -58,7 +55,7 @@
     .status-list div { display:flex; align-items:center; justify-content:space-between; gap:16px; padding:14px 0; border-top:1px solid var(--line); font-size:12px; }
     .status-list dd { margin:0; color:var(--muted); font-size:11px; }
     .index-band { background:var(--white); color:var(--ink); position:relative; border-block:1px solid var(--ink); }
-    .index-links { display:grid; grid-template-columns:repeat(3,1fr); }
+    .index-links { display:grid; grid-template-columns:repeat(4,1fr); }
     .index-links a { padding:23px 25px; border-left:1px solid var(--ink); display:flex; justify-content:space-between; align-items:center; min-height:94px; gap:12px; }
     .index-links a:last-child { border-right:1px solid var(--ink); }
     .index-links a:hover { background:var(--white); text-decoration:underline; }
@@ -126,17 +123,44 @@
       .footer-inner { align-items:start; flex-direction:column; gap:12px; }
     }
     @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
+
+    button, .photo-card, .viewer-open { font:inherit; }
+    button:focus-visible, summary:focus-visible { outline:3px solid var(--blue); outline-offset:3px; }
+    .photo-grid { grid-column:2 / -1; display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:12px; }
+    .photo-card { border:1px solid var(--ink); display:block; min-width:0; }
+    .photo-card img { display:block; width:100%; height:auto; aspect-ratio:4/3; object-fit:cover; }
+    .photo-card span { display:block; font-size:11px; padding:8px; }
+    #photo-viewer { padding:16px; border:1px solid #000; width:min(1120px,calc(100% - 24px)); max-width:none; max-height:calc(100dvh - 24px); overflow:auto; background:#fff; color:#000; }
+    #photo-viewer::backdrop { background:rgb(0 0 0 / .8); }
+    .viewer-toolbar { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+    #viewer-title { margin:0; font-size:16px; font-weight:500; }
+    #photo-viewer button { background:#fff; color:#000; border:1px solid #000; min-width:44px; min-height:44px; padding:8px 12px; cursor:pointer; }
+    .viewer-stage { display:flex; align-items:center; justify-content:center; min-height:100px; margin-block:12px; touch-action:pan-y; }
+    #viewer-image { display:block; max-width:100%; width:auto; height:auto; max-height:calc(100dvh - 245px); object-fit:contain; }
+    #photo-viewer[data-loading="true"] #viewer-image { opacity:0; }
+    .viewer-bottom { display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; }
+    #viewer-count { min-width:60px; text-align:center; font-size:13px; }
+    .viewer-open { min-height:44px; display:inline-flex; align-items:center; text-decoration:underline; font-size:13px; }
+    #viewer-status { min-height:20px; margin:8px 0 0; font-size:12px; }
+    @media(max-width:900px) { .photo-grid { grid-template-columns:repeat(4,minmax(0,1fr)); } }
+    @media(max-width:680px) { .photo-grid { grid-column:1 / -1; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; } #photo-viewer { padding:12px; } .viewer-toolbar { align-items:start; } #viewer-title { font-size:14px; } }
+    @media(max-width:400px) { .photo-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+    .interview-player { grid-column:2 / -1; margin:0; min-width:0; }
+    .interview-player figcaption { margin:0 0 16px; font-size:18px; line-height:1.5; }
+    .interview-player video { display:block; width:100%; height:auto; aspect-ratio:16/9; object-fit:contain; background:#000; }
+    .media-fallback { display:inline-flex; align-items:center; min-height:44px; font-size:12px; text-decoration:underline; }
+    @media(max-width:680px) { .interview-player { grid-column:1 / -1; } }
   </style>
 </head>
 <body>
   <a class="skip" href="#overview">Skip to content</a>
   <header class="masthead" id="top">
     <div class="wrap">
-      <div class="utility"><span>HP Local AI Showcase</span><span>Design preview · Content pending</span></div>
+      <div class="utility"><span>HP Local AI Showcase</span><span>Photos &amp; interviews</span></div>
       <div class="header-main">
         <a class="identity" href="#top" aria-label="HP Local AI Showcase — back to top"><img class="brand-logo" src="assets/hp-electric-blue-keyline.png" width="60" height="60" alt="HP"><span>Local AI Showcase</span></a>
         <nav class="navigation" aria-label="Main navigation">
-          <a href="#overview">Overview</a><a href="#videos">Videos</a><a href="#interviews">Interviews</a>
+          <a href="#overview">Overview</a><a href="#videos">Videos</a><a href="#interviews">Interviews</a><a href="#photos">Photos</a>
         </nav>
       </div>
     </div>
@@ -147,19 +171,19 @@
         <div>
           <p class="eyebrow">HP · Event content</p>
           <h1 id="title">HP Local AI<br><span>Showcase</span></h1>
-          <p class="intro">A home for the videos and conversations from HP Local AI Showcase.</p>
+          <p class="intro">Photos and conversations from HP Local AI Showcase.</p>
           <div class="actions"><a class="button primary" href="#content">Explore the content <span aria-hidden="true">↗</span></a><a class="button" href="#overview-note">About this hub</a></div>
-          <p class="footnote">Content coming soon. A first look at the event hub.</p>
+          <p class="footnote">Explore 21 photos and an interview from HP Rio Rancho.</p>
         </div>
         <div class="hero-visual">
-          <div class="stripes" aria-hidden="true"><i></i><i></i><i></i></div>
+          <img class="hero-photo" src="assets/hp-local-ai-hero-73ffba5caab0.webp" width="1280" height="720" alt="HP wall logo beside the Own Your AI banner and ZGX Nano AI Station" fetchpriority="high">
           <aside class="status-panel" aria-labelledby="panel-title">
-            <div class="panel-label"><span>Content index</span><span>Draft / 01</span></div>
+            <div class="panel-label"><span>Content index</span><span>HP Rio Rancho</span></div>
             <div class="panel-body">
               <p class="eyebrow">The collection</p>
-              <h2 id="panel-title">The videos.<br>The conversations.</h2>
-              <p>Event media has not been added yet. Explore the collection below.</p>
-              <dl class="status-list"><div><dt>Videos</dt><dd>Coming soon</dd></div><div><dt>Interviews</dt><dd>Coming soon</dd></div></dl>
+              <h2 id="panel-title">The photos.<br>The conversations.</h2>
+              <p>Explore the photos and interview below. More videos are coming soon.</p>
+              <dl class="status-list"><div><dt>Videos</dt><dd>Coming soon</dd></div><div><dt>Interviews</dt><dd>1 interview</dd></div><div><dt>Photos</dt><dd>21 photos</dd></div></dl>
             </div>
           </aside>
         </div>
@@ -171,12 +195,13 @@
         <a href="#videos"><span><small>The moments</small><strong>Videos</strong></span><span aria-hidden="true">↗</span></a>
         <a href="#interviews"><span><small>The conversations</small><strong>Interviews</strong></span><span aria-hidden="true">↗</span></a>
 
+        <a href="#photos"><span><small>The collection</small><strong>Photos</strong></span><span aria-hidden="true">↗</span></a>
       </div>
     </nav>
     <div class="wrap library" id="content" tabindex="-1">
       <section class="library-head" id="overview-note" tabindex="-1" aria-labelledby="library-title">
         <div><p class="eyebrow">The event collection</p><h2 id="library-title">A closer look.<br>All in one place.</h2></div>
-        <p>This draft brings videos and interviews into one collection. Event details and media are still to come.</p>
+        <p>Photos and an interview from HP Rio Rancho, together in one collection. More videos are still to come.</p>
       </section>
       <section class="content-row" id="videos" tabindex="-1" aria-labelledby="videos-title">
         <span class="ordinal" aria-hidden="true">01 /</span>
@@ -186,11 +211,24 @@
       <section class="content-row" id="interviews" tabindex="-1" aria-labelledby="interviews-title">
         <span class="ordinal" aria-hidden="true">02 /</span>
         <div><h3 id="interviews-title">Interviews</h3><p>A space for conversations from the event.</p></div>
-        <div class="pending"><strong>Content coming soon</strong><span>No interviews have been added yet.</span></div>
+        <figure class="interview-player"><figcaption>Gabe Lesky &amp; Mandy Berquist — Interview</figcaption><video controls playsinline preload="metadata" poster="assets/gabe-lesky-mandy-berquist-poster-d1437c20b507.webp" width="1280" height="720" aria-label="Gabe Lesky &amp; Mandy Berquist — Interview"><source src="assets/gabe-lesky-mandy-berquist-interview-web-34e197cd78c2.mp4" type="video/mp4">Your browser does not support this video. <a href="assets/gabe-lesky-mandy-berquist-interview-web-34e197cd78c2.mp4">Open the interview MP4</a>.</video><a class="media-fallback" href="assets/gabe-lesky-mandy-berquist-interview-web-34e197cd78c2.mp4" target="_blank" rel="noopener">Open interview in new tab</a></figure>
       </section>
 
+      <section class="content-row photos-row" id="photos" tabindex="-1" aria-labelledby="photos-title">
+        <span class="ordinal" aria-hidden="true">03 /</span>
+        <div><h3 id="photos-title">Photos</h3><p>HP Rio Rancho · 21 photos. Select an image to explore the collection.</p></div>
+        <div class="photo-grid"><a class="photo-card" href="assets/hp-rio-rancho-001-edited-11c7dca90fb2.webp" data-original="HP-Rio-Rancho-001-edited.jpg" data-width="2000" data-height="1126" aria-label="View HP Rio Rancho photo 001" aria-haspopup="dialog"><img src="assets/hp-rio-rancho-001-edited-thumb-28c4e86d32a5.webp" width="2000" height="1126" loading="lazy" decoding="async" alt="HP Rio Rancho photo 001"><span>001</span></a><a class="photo-card" href="assets/hp-rio-rancho-002-edited-1426ca9dac5c.webp" data-original="HP-Rio-Rancho-002-edited.jpg" data-width="2000" data-height="1126" aria-label="View HP Rio Rancho photo 002" aria-haspopup="dialog"><img src="assets/hp-rio-rancho-002-edited-thumb-448fcf2720ae.webp" width="2000" height="1126" loading="lazy" decoding="async" alt="HP Rio Rancho photo 002"><span>002</span></a><a class="photo-card" href="assets/hp-rio-rancho-005-edited-0cfb0d165ca2.webp" data-original="HP-Rio-Rancho-005-edited.jpg" data-width="2000" data-height="1126" aria-label="View HP Rio Rancho photo 005" aria-haspopup="dialog"><img src="assets/hp-rio-rancho-005-edited-thumb-d9aba3d791ee.webp" width="2000" height="1126" loading="lazy" decoding="async" alt="HP Rio Rancho photo 005"><span>005</span></a><a class="photo-card" href="assets/hp-rio-rancho-006-edited-8dd35b9ea71f.webp" data-original="HP-Rio-Rancho-006-edited.jpg" data-width="2000" data-height="1126" aria-label="View HP Rio Rancho photo 006" aria-haspopup="dialog"><img src="assets/hp-rio-rancho-006-edited-thumb-58020f868415.webp" width="2000" height="1126" loading="lazy" decoding="async" alt="HP Rio Rancho photo 006"><span>006</span></a><a class="photo-card" href="assets/hp-rio-rancho-007-edited-872bded157ac.webp" data-original="HP-Rio-Rancho-007-edited.jpg" data-width="2000" data-height="1126" aria-label="View HP Rio Rancho photo 007" aria-haspopup="dialog"><img src="assets/hp-rio-rancho-007-edited-thumb-918c6ffd5389.webp" width="2000" height="1126" loading="lazy" decoding="async" alt="HP Rio Rancho photo 007"><span>007</span></a><a class="photo-card" href="assets/hp-rio-rancho-008-edited-37f26e9bba73.webp" data-original="HP-Rio-Rancho-008-edited.jpg" data-width="2000" data-height="1126" aria-label="View HP Rio Rancho photo 008" aria-haspopup="dialog"><img src="assets/hp-rio-rancho-008-edited-thumb-c6d17838a145.webp" width="2000" height="1126" loading="lazy" decoding="async" alt="HP Rio Rancho photo 008"><span>008</span></a><a class="photo-card" href="assets/hp-rio-rancho-009-edited-3086d532863b.webp" data-original="HP-Rio-Rancho-009-edited.jpg" data-width="2000" data-height="1126" aria-label="View HP Rio Rancho photo 009" aria-haspopup="dialog"><img src="assets/hp-rio-rancho-009-edited-thumb-d2c5a1a576ca.webp" width="2000" height="1126" loading="lazy" decoding="async" alt="HP Rio Rancho photo 009"><span>009</span></a><a class="photo-card" href="assets/hp-rio-rancho-010-edited-b5ebed98f0df.webp" data-original="HP-Rio-Rancho-010-edited.jpg" data-width="2000" data-height="1126" aria-label="View HP Rio Rancho photo 010" aria-haspopup="dialog"><img src="assets/hp-rio-rancho-010-edited-thumb-ae651431f61f.webp" width="2000" height="1126" loading="lazy" decoding="async" alt="HP Rio Rancho photo 010"><span>010</span></a><a class="photo-card" href="assets/hp-rio-rancho-013-edited-76442b7c5e30.webp" data-original="HP-Rio-Rancho-013-edited.jpg" data-width="2000" data-height="1126" aria-label="View HP Rio Rancho photo 013" aria-haspopup="dialog"><img src="assets/hp-rio-rancho-013-edited-thumb-967e84a4223c.webp" width="2000" height="1126" loading="lazy" decoding="async" alt="HP Rio Rancho photo 013"><span>013</span></a><a class="photo-card" href="assets/hp-rio-rancho-014-edited-dbb8db31b4c1.webp" data-original="HP-Rio-Rancho-014-edited.jpg" data-width="2000" data-height="1126" aria-label="View HP Rio Rancho photo 014" aria-haspopup="dialog"><img src="assets/hp-rio-rancho-014-edited-thumb-cb8d844026bd.webp" width="2000" height="1126" loading="lazy" decoding="async" alt="HP Rio Rancho photo 014"><span>014</span></a><a class="photo-card" href="assets/hp-rio-rancho-015-edited-7a9b53372f14.webp" data-original="HP-Rio-Rancho-015-edited.jpg" data-width="2000" data-height="1126" aria-label="View HP Rio Rancho photo 015" aria-haspopup="dialog"><img src="assets/hp-rio-rancho-015-edited-thumb-937ddf751c1e.webp" width="2000" height="1126" loading="lazy" decoding="async" alt="HP Rio Rancho photo 015"><span>015</span></a><a class="photo-card" href="assets/hp-rio-rancho-016-edited-297bb1dec1de.webp" data-original="HP-Rio-Rancho-016-edited.jpg" data-width="2000" data-height="1126" aria-label="View HP Rio Rancho photo 016" aria-haspopup="dialog"><img src="assets/hp-rio-rancho-016-edited-thumb-6e320b03de40.webp" width="2000" height="1126" loading="lazy" decoding="async" alt="HP Rio Rancho photo 016"><span>016</span></a><a class="photo-card" href="assets/hp-rio-rancho-019-edited-55a45615930c.webp" data-original="HP-Rio-Rancho-019-edited.jpg" data-width="2000" data-height="1126" aria-label="View HP Rio Rancho photo 019" aria-haspopup="dialog"><img src="assets/hp-rio-rancho-019-edited-thumb-9c406fc79064.webp" width="2000" height="1126" loading="lazy" decoding="async" alt="HP Rio Rancho photo 019"><span>019</span></a><a class="photo-card" href="assets/img_1337-afb561b18597.webp" data-original="IMG_1337.JPG" data-width="2000" data-height="1126" aria-label="View HP Rio Rancho photo IMG_1337" aria-haspopup="dialog"><img src="assets/img_1337-thumb-3bc3cf386008.webp" width="2000" height="1126" loading="lazy" decoding="async" alt="HP Rio Rancho photo IMG_1337"><span>IMG_1337</span></a><a class="photo-card" href="assets/img_1339-9642b69cbdb4.webp" data-original="IMG_1339.JPG" data-width="2000" data-height="1126" aria-label="View HP Rio Rancho photo IMG_1339" aria-haspopup="dialog"><img src="assets/img_1339-thumb-d78674b5a429.webp" width="2000" height="1126" loading="lazy" decoding="async" alt="HP Rio Rancho photo IMG_1339"><span>IMG_1339</span></a><a class="photo-card" href="assets/img_1340-8880af67b9dc.webp" data-original="IMG_1340.JPG" data-width="2000" data-height="1116" aria-label="View HP Rio Rancho photo IMG_1340" aria-haspopup="dialog"><img src="assets/img_1340-thumb-44cfd8d1e1c0.webp" width="2000" height="1116" loading="lazy" decoding="async" alt="HP Rio Rancho photo IMG_1340"><span>IMG_1340</span></a><a class="photo-card" href="assets/img_1341-57a980d1fc6d.webp" data-original="IMG_1341.JPG" data-width="2000" data-height="1116" aria-label="View HP Rio Rancho photo IMG_1341" aria-haspopup="dialog"><img src="assets/img_1341-thumb-466a762d3461.webp" width="2000" height="1116" loading="lazy" decoding="async" alt="HP Rio Rancho photo IMG_1341"><span>IMG_1341</span></a><a class="photo-card" href="assets/img_1343-4fee7a1fa8fb.webp" data-original="IMG_1343.JPG" data-width="2000" data-height="1116" aria-label="View HP Rio Rancho photo IMG_1343" aria-haspopup="dialog"><img src="assets/img_1343-thumb-f4638b3f7019.webp" width="2000" height="1116" loading="lazy" decoding="async" alt="HP Rio Rancho photo IMG_1343"><span>IMG_1343</span></a><a class="photo-card" href="assets/img_1344-77147a36c641.webp" data-original="IMG_1344.JPG" data-width="2000" data-height="1116" aria-label="View HP Rio Rancho photo IMG_1344" aria-haspopup="dialog"><img src="assets/img_1344-thumb-d65e3e72884e.webp" width="2000" height="1116" loading="lazy" decoding="async" alt="HP Rio Rancho photo IMG_1344"><span>IMG_1344</span></a><a class="photo-card" href="assets/img_1346-16aa59738dbc.webp" data-original="IMG_1346.JPG" data-width="2000" data-height="1116" aria-label="View HP Rio Rancho photo IMG_1346" aria-haspopup="dialog"><img src="assets/img_1346-thumb-a4971a1f0ea2.webp" width="2000" height="1116" loading="lazy" decoding="async" alt="HP Rio Rancho photo IMG_1346"><span>IMG_1346</span></a><a class="photo-card" href="assets/img_1347-fe4a7455ff51.webp" data-original="IMG_1347.JPG" data-width="2000" data-height="1126" aria-label="View HP Rio Rancho photo IMG_1347" aria-haspopup="dialog"><img src="assets/img_1347-thumb-6c4a9dbfa2ca.webp" width="2000" height="1126" loading="lazy" decoding="async" alt="HP Rio Rancho photo IMG_1347"><span>IMG_1347</span></a></div>
+      </section>
     </div>
   </main>
-  <footer><div class="wrap footer-inner"><p>HP Local AI Showcase<br>Design draft. Event details and content pending.</p><a href="#top">Back to top <span aria-hidden="true">&nbsp;↑</span></a></div></footer>
+  <footer><div class="wrap footer-inner"><p>HP Local AI Showcase<br>Photos and interviews · HP Rio Rancho</p><a href="#top">Back to top <span aria-hidden="true">&nbsp;↑</span></a></div></footer>
+  <dialog id="photo-viewer" aria-labelledby="viewer-title" aria-describedby="viewer-help">
+    <div class="viewer-toolbar"><h2 id="viewer-title">HP Rio Rancho photo</h2><button id="viewer-close" type="button" autofocus>Close</button></div>
+    <p id="viewer-help" class="footnote">Use Previous / Next, arrow keys, or swipe. Escape closes.</p>
+    <div class="viewer-stage"><img id="viewer-image" alt=""></div>
+    <div class="viewer-bottom"><button id="viewer-prev" type="button" aria-label="Previous photo">← Previous</button><span id="viewer-count" aria-live="polite"></span><button id="viewer-next" type="button" aria-label="Next photo">Next →</button><a id="viewer-open" class="viewer-open" target="_blank" rel="noopener">Open image in new tab</a></div>
+    <p id="viewer-status" role="status" aria-live="polite"></p>
+  </dialog>
+  <script src="assets/gallery-5786801fc2c7.js" defer></script>
 </body>
 </html>
