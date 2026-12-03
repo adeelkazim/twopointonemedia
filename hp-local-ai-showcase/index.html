@@ -8,7 +8,7 @@
   <title>HP Local AI Showcase</title>
   <link rel="icon" href="data:,">
   <style>
-    :root { --paper:#f8f9fb; --white:#fff; --ink:#111216; --muted:#525862; --line:#d7dce4; --blue:#0639ed; --pale:#e9efff; --width:1160px; font-family:Arial, Helvetica, sans-serif; color:var(--ink); background:var(--paper); }
+    :root { --paper:#fff; --white:#fff; --ink:#000; --muted:#000; --line:#000; --blue:#024ad8; --width:1160px; font-family:Arial, Helvetica, sans-serif; color:var(--ink); background:var(--paper); }
     * { box-sizing:border-box; }
     html { scroll-behavior:smooth; }
     body { margin:0; }
@@ -16,61 +16,64 @@
     a:focus-visible { outline:3px solid var(--blue); outline-offset:5px; }
     a:hover { text-decoration:underline; text-underline-offset:5px; }
     .wrap { width:min(var(--width), calc(100% - 80px)); margin-inline:auto; }
-    .skip { position:absolute; left:20px; top:-100px; z-index:5; padding:14px 20px; color:var(--white); background:var(--blue); }
+    .skip { position:absolute; left:20px; top:-100px; z-index:5; padding:14px 20px; color:var(--ink); background:var(--white); }
     .skip:focus { top:12px; }
     .masthead { background:var(--white); border-bottom:1px solid var(--line); }
     .utility { display:flex; justify-content:space-between; gap:16px; padding-block:13px 8px; color:var(--muted); font-size:11px; letter-spacing:.03em; }
     .header-main { display:flex; align-items:center; justify-content:space-between; gap:24px; min-height:78px; }
-    .identity { font-size:17px; font-weight:700; letter-spacing:-.035em; min-height:44px; display:flex; align-items:center; gap:12px; }
-    .identity::before { content:""; width:7px; height:27px; background:var(--blue); transform:skew(-20deg); margin-inline:5px; }
+    .identity { font-size:17px; font-weight:500; letter-spacing:0; min-height:96px; display:flex; align-items:center; gap:12px; }
+    .brand-logo { width:60px; height:60px; object-fit:contain; flex-shrink:0; margin:18px; }
+    .identity { gap:0; }
+    .identity span { margin-left:0; max-width:160px; line-height:1.2; }
     .navigation { display:flex; gap:24px; }
     .navigation a { display:flex; align-items:center; justify-content:center; min-width:44px; min-height:44px; font-size:13px; }
     main:focus, section:focus { outline:none; }
     section { scroll-margin-top:24px; }
     .hero { position:relative; overflow:hidden; }
     .hero-inner { display:grid; grid-template-columns:1.15fr 1fr; gap:56px; align-items:center; min-height:555px; padding-block:78px 86px; }
-    .eyebrow { margin:0 0 23px; font-size:11px; font-weight:700; letter-spacing:.15em; text-transform:uppercase; color:var(--blue); }
-    h1 { margin:0; font-size:clamp(48px, 5.3vw, 72px); letter-spacing:-.065em; line-height:1.01; font-weight:600; }
-    h1 span { color:var(--blue); }
+    .eyebrow { margin:0 0 23px; font-size:11px; font-weight:400; letter-spacing:0; color:var(--ink); }
+    h1 { margin:0; font-size:clamp(46px, 4.8vw, 68px); letter-spacing:0; line-height:1.03; font-weight:500; }
+    h1 span { color:var(--ink); }
     .intro { margin:26px 0 25px; max-width:400px; font-size:16px; line-height:1.65; color:var(--muted); }
     .actions { display:flex; flex-wrap:wrap; gap:12px; }
-    .button { min-height:46px; padding:14px 20px; display:inline-flex; gap:24px; align-items:center; justify-content:center; border:1px solid var(--blue); font-size:13px; color:var(--blue); background:transparent; }
-    .button.primary { color:var(--white); background:var(--blue); }
-    .button:hover { background:var(--pale); text-decoration:none; }
-    .button.primary:hover { background:#002ac0; }
+    .button { min-height:46px; padding:14px 20px; display:inline-flex; gap:24px; align-items:center; justify-content:center; border:1px solid var(--ink); font-size:13px; color:var(--ink); background:transparent; }
+    .button.primary { color:var(--ink); background:var(--white); }
+    .button:hover { background:var(--white); text-decoration:underline; }
+    .button.primary:hover { background:var(--white); }
+    .button.primary { border-width:2px; }
     .footnote { margin:17px 0 0; font-size:11px; line-height:1.6; color:var(--muted); }
-    .hero-visual { position:relative; min-height:350px; display:flex; align-items:center; }
-    .stripes { position:absolute; top:-140px; bottom:-145px; left:31%; width:235px; display:flex; gap:15px; transform:skew(-23deg); pointer-events:none; }
-    .stripes i { width:44px; height:100%; flex-shrink:0; background:var(--blue); }
-    .stripes i:nth-child(2) { background:#5983f6; }
-    .stripes i:nth-child(3) { background:#9ab5fa; }
-    .stripes i:nth-child(4) { background:#d6e2ff; }
-    .status-panel { position:relative; width:100%; border:1px solid #c6cedc; background:var(--white); box-shadow:0 12px 28px #12213d0a; }
-    .panel-label { display:flex; justify-content:space-between; gap:10px; border-bottom:1px solid var(--line); padding:14px 22px; font-size:10px; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); }
+    .hero-visual { position:relative; display:flex; flex-direction:column; gap:32px; align-items:stretch; }
+    /* One 100% stripe scale: 1x width / .75x gap, 20 degrees from vertical.
+       Own white space: no text or nonproduct images cross the stripes. */
+    .stripes { width:240px; height:160px; align-self:flex-end; display:flex; justify-content:center; gap:24px; padding-inline:30px; pointer-events:none; }
+    .stripes i { width:32px; height:160px; flex-shrink:0; background:var(--blue); transform:skewX(-20deg); }
+
+    .status-panel { position:relative; width:100%; border:1px solid var(--ink); background:var(--white); }
+    .panel-label { display:flex; justify-content:space-between; gap:10px; border-bottom:1px solid var(--line); padding:14px 22px; font-size:11px; letter-spacing:0; color:var(--muted); }
     .panel-body { padding:28px 24px 14px; }
     .panel-body .eyebrow { margin-bottom:12px; font-size:10px; }
-    .panel-body h2 { margin:0 0 12px; font-size:26px; line-height:1.15; letter-spacing:-.04em; font-weight:500; }
+    .panel-body h2 { margin:0 0 12px; font-size:26px; line-height:1.15; letter-spacing:0; font-weight:500; }
     .panel-body > p:not(.eyebrow) { margin:0 0 24px; color:var(--muted); font-size:13px; line-height:1.6; max-width:300px; }
     .status-list { margin:0; }
     .status-list div { display:flex; align-items:center; justify-content:space-between; gap:16px; padding:14px 0; border-top:1px solid var(--line); font-size:12px; }
     .status-list dd { margin:0; color:var(--muted); font-size:11px; }
-    .index-band { background:var(--blue); color:var(--white); position:relative; }
+    .index-band { background:var(--white); color:var(--ink); position:relative; border-block:1px solid var(--ink); }
     .index-links { display:grid; grid-template-columns:repeat(3,1fr); }
-    .index-links a { padding:23px 25px; border-left:1px solid #ffffff40; display:flex; justify-content:space-between; align-items:center; min-height:94px; gap:12px; }
-    .index-links a:last-child { border-right:1px solid #ffffff40; }
-    .index-links a:hover { background:#002ac0; text-decoration:none; }
+    .index-links a { padding:23px 25px; border-left:1px solid var(--ink); display:flex; justify-content:space-between; align-items:center; min-height:94px; gap:12px; }
+    .index-links a:last-child { border-right:1px solid var(--ink); }
+    .index-links a:hover { background:var(--white); text-decoration:underline; }
     .index-links a:focus-visible { outline-color:var(--ink); outline-offset:-5px; }
-    .index-links small { display:block; margin-bottom:8px; font-size:10px; letter-spacing:.13em; }
-    .index-links strong { font-size:20px; letter-spacing:-.03em; font-weight:500; }
+    .index-links small { display:block; margin-bottom:8px; font-size:11px; letter-spacing:0; }
+    .index-links strong { font-size:20px; letter-spacing:0; font-weight:500; }
     .library { padding-block:78px 90px; }
     .library-head { display:grid; grid-template-columns:1fr 1fr; gap:40px; align-items:end; padding-bottom:38px; }
     .library-head .eyebrow { margin-bottom:16px; }
-    .library-head h2 { font-size:38px; font-weight:500; letter-spacing:-.055em; margin:0; line-height:1.1; }
+    .library-head h2 { font-size:38px; font-weight:500; letter-spacing:0; margin:0; line-height:1.1; }
     .library-head > p { color:var(--muted); font-size:14px; line-height:1.7; margin:0; max-width:365px; justify-self:end; }
     .content-row { display:grid; grid-template-columns:64px 1fr 1fr; gap:22px; border-top:1px solid var(--line); padding:40px 0; }
     .content-row:last-child { border-bottom:1px solid var(--line); }
-    .ordinal { color:var(--blue); font-size:12px; padding-top:8px; }
-    .content-row h3 { margin:0 0 14px; font-size:30px; font-weight:500; letter-spacing:-.04em; }
+    .ordinal { color:var(--ink); font-size:12px; padding-top:8px; }
+    .content-row h3 { margin:0 0 14px; font-size:30px; font-weight:500; letter-spacing:0; }
     .content-row p { color:var(--muted); font-size:14px; line-height:1.65; margin:0; max-width:330px; }
     .pending { border:1px solid var(--line); padding:23px 25px; background:var(--white); display:flex; flex-direction:column; justify-content:center; gap:9px; }
     .pending strong { font-size:14px; font-weight:500; }
@@ -78,12 +81,12 @@
     footer { border-top:1px solid var(--line); background:var(--white); }
     .footer-inner { padding-block:29px; display:flex; justify-content:space-between; align-items:center; gap:24px; font-size:11px; color:var(--muted); }
     .footer-inner p { margin:0; line-height:1.7; }
-    .footer-inner a { min-height:44px; display:flex; align-items:center; flex-shrink:0; color:var(--blue); }
+    .footer-inner a { min-height:44px; display:flex; align-items:center; flex-shrink:0; color:var(--ink); }
     @media (min-width:1500px) { .hero-inner { min-height:600px; } }
     @media (max-width:900px) {
       .wrap { width:calc(100% - 48px); }
       .hero-inner { gap:32px; padding-block:60px; grid-template-columns:1.1fr 1fr; }
-      h1 { font-size:52px; }
+      h1 { font-size:46px; }
       .navigation { gap:15px; }
       .identity { font-size:15px; }
       .panel-body { padding:24px 18px 10px; }
@@ -100,20 +103,18 @@
       .navigation { justify-content:space-between; gap:0; margin-top:8px; border-top:1px solid var(--line); }
       .navigation a { font-size:12px; min-height:48px; }
       .hero-inner { grid-template-columns:1fr; gap:48px; padding-block:46px 43px; }
-      h1 { font-size:clamp(46px, 12vw, 66px); }
+      h1 { font-size:clamp(42px, 11vw, 62px); }
       .eyebrow { margin-bottom:20px; font-size:10px; }
       .intro { font-size:15px; margin-top:23px; max-width:340px; }
       .button { padding-inline:16px; font-size:12px; gap:15px; }
-      .hero-visual { min-height:320px; padding:13px 0; }
-      .stripes { top:-25px; bottom:-55px; width:185px; left:39%; gap:12px; }
-      .stripes i { width:32px; }
+      .hero-visual { padding:0; }
       .panel-body { padding:24px 22px 10px; }
       .panel-body h2 { font-size:25px; }
       .status-list div { font-size:12px; }
       .status-list dd { font-size:10px; }
       .index-links { grid-template-columns:1fr; }
       .index-links a { min-height:90px; padding:20px 15px; }
-      .index-links a { border-right:1px solid #ffffff40; border-bottom:1px solid #ffffff40; min-height:80px; }
+      .index-links a { border-right:1px solid var(--ink); border-bottom:1px solid var(--ink); min-height:80px; }
       .index-links strong { font-size:19px; }
       .library { padding-block:48px 52px; }
       .library-head { grid-template-columns:1fr; gap:20px; padding-bottom:30px; }
@@ -133,7 +134,7 @@
     <div class="wrap">
       <div class="utility"><span>HP Local AI Showcase</span><span>Design preview · Content pending</span></div>
       <div class="header-main">
-        <a class="identity" href="#top" aria-label="HP Local AI Showcase — back to top">Local AI Showcase</a>
+        <a class="identity" href="#top" aria-label="HP Local AI Showcase — back to top"><img class="brand-logo" src="assets/hp-electric-blue-keyline.png" width="60" height="60" alt="HP"><span>Local AI Showcase</span></a>
         <nav class="navigation" aria-label="Main navigation">
           <a href="#overview">Overview</a><a href="#videos">Videos</a><a href="#interviews">Interviews</a>
         </nav>
@@ -145,13 +146,13 @@
       <div class="wrap hero-inner">
         <div>
           <p class="eyebrow">HP · Event content</p>
-          <h1 id="title">HP Local AI<br><span>Showcase.</span></h1>
+          <h1 id="title">HP Local AI<br><span>Showcase</span></h1>
           <p class="intro">A home for the videos and conversations from HP Local AI Showcase.</p>
           <div class="actions"><a class="button primary" href="#content">Explore the content <span aria-hidden="true">↗</span></a><a class="button" href="#overview-note">About this hub</a></div>
           <p class="footnote">Content coming soon. A first look at the event hub.</p>
         </div>
         <div class="hero-visual">
-          <div class="stripes" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+          <div class="stripes" aria-hidden="true"><i></i><i></i><i></i></div>
           <aside class="status-panel" aria-labelledby="panel-title">
             <div class="panel-label"><span>Content index</span><span>Draft / 01</span></div>
             <div class="panel-body">
@@ -166,9 +167,9 @@
     </section>
     <nav class="index-band" aria-label="Collection navigation">
       <div class="wrap index-links">
-        <a href="#overview-note"><span><small>THE HUB</small><strong>Overview</strong></span><span aria-hidden="true">↗</span></a>
-        <a href="#videos"><span><small>THE MOMENTS</small><strong>Videos</strong></span><span aria-hidden="true">↗</span></a>
-        <a href="#interviews"><span><small>THE CONVERSATIONS</small><strong>Interviews</strong></span><span aria-hidden="true">↗</span></a>
+        <a href="#overview-note"><span><small>The hub</small><strong>Overview</strong></span><span aria-hidden="true">↗</span></a>
+        <a href="#videos"><span><small>The moments</small><strong>Videos</strong></span><span aria-hidden="true">↗</span></a>
+        <a href="#interviews"><span><small>The conversations</small><strong>Interviews</strong></span><span aria-hidden="true">↗</span></a>
 
       </div>
     </nav>
